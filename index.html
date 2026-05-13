@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Properties – Luxury Real Estate</title>
+<style>
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #2c3e50;
+  background: #fff;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --navy:        #1b2d5b;
+  --navy-dk:     #0f1e3d;
+  --navy-md:     #243d6a;
+  --navy-lt:     #2a5298;
+  --gold:        #c9a84c;
+  --gold-lt:     #ddb96d;
+  --white:       #ffffff;
+  --off-white:   #f7f9fc;
+  --gray-lt:     #eef1f8;
+  --gray:        #dde2ef;
+  --gray-dk:     #8a94b0;
+  --text:        #2c3e50;
+  --text-lt:     #6b7a9a;
+  --green:       #38a169;
+  --red:         #e53e3e;
+  --amber:       #d69e2e;
+  --sh-sm:  0 2px 10px rgba(27,45,91,.08);
+  --sh-md:  0 4px 24px rgba(27,45,91,.13);
+  --sh-lg:  0 10px 48px rgba(27,45,91,.2);
+  --r-sm:   8px;
+  --r-md:   14px;
+  --r-lg:   22px;
+  --ease:   cubic-bezier(.4,0,.2,1);
+  --t:      all .3s var(--ease);
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: var(--gray-lt); }
+::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 4px; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+#navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  padding: 22px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--t);
+}
+#navbar.scrolled {
+  background: var(--navy-dk);
+  padding: 14px 6%;
+  box-shadow: 0 2px 24px rgba(0,0,0,.35);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+.nav-logo span { color: var(--gold); }
+.logo-icon {
+  width: 38px; height: 38px;
+  background: var(--gold);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-links a {
+  color: rgba(255,255,255,.82);
+  font-size: .92rem;
+  font-weight: 500;
+  transition: var(--t);
+  position: relative;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:not(.nav-cta)::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: var(--t);
+}
+.nav-links a:not(.nav-cta):hover::after { transform: scaleX(1); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy-dk) !important;
+  padding: 9px 22px;
+  border-radius: 50px;
+  font-weight: 700 !important;
+}
+.nav-cta:hover { background: var(--gold-lt); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(140deg, var(--navy-dk) 0%, var(--navy) 55%, var(--navy-md) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 130px 6% 90px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(201,168,76,.07) 0%, transparent 60%),
+                    radial-gradient(circle at 80% 20%, rgba(42,82,152,.15) 0%, transparent 55%);
+  pointer-events: none;
+}
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,.12);
+  border: 1px solid rgba(201,168,76,.3);
+  color: var(--gold);
+  padding: 7px 20px;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 26px;
+  position: relative;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.08;
+  margin-bottom: 22px;
+  letter-spacing: -1.5px;
+  position: relative;
+}
+.hero h1 span { color: var(--gold); }
+.hero > p {
+  font-size: 1.12rem;
+  color: rgba(255,255,255,.68);
+  max-width: 520px;
+  margin: 0 auto 52px;
+  position: relative;
+}
+
+/* ---- Search Box ---- */
+.search-box {
+  background: #fff;
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr auto;
+  gap: 14px;
+  align-items: end;
+  width: 100%;
+  max-width: 880px;
+  box-shadow: var(--sh-lg);
+  position: relative;
+}
+.sf label {
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--text-lt);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 7px;
+}
+.sf input,
+.sf select {
+  width: 100%;
+  border: 2px solid var(--gray);
+  border-radius: var(--r-sm);
+  padding: 11px 13px;
+  font-size: .93rem;
+  color: var(--text);
+  background: #fff;
+  transition: var(--t);
+  font-family: inherit;
+  appearance: none;
+}
+.sf input:focus,
+.sf select:focus { outline: none; border-color: var(--navy); }
+.price-val {
+  font-size: .83rem;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.sf input[type="range"] {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--navy) 0%, var(--navy) 40%, var(--gray) 40%);
+}
+.sf input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 3px solid #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.22);
+  cursor: pointer;
+}
+.search-btn {
+  background: var(--navy);
+  color: #fff;
+  padding: 0 28px;
+  height: 46px;
+  border-radius: var(--r-sm);
+  font-size: .95rem;
+  font-weight: 700;
+  transition: var(--t);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.search-btn:hover {
+  background: var(--navy-dk);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(27,45,91,.35);
+}
+
+/* ---- Hero Stats ---- */
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 52px;
+  position: relative;
+}
+.hero-stat { color: rgba(255,255,255,.75); text-align: center; }
+.hero-stat strong {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+/* ============================================================
+   SECTION SHARED
+   ============================================================ */
+section { padding: 100px 6%; }
+.sec-label {
+  display: inline-block;
+  color: var(--gold);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.sec-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+  font-weight: 900;
+  color: var(--navy-dk);
+  line-height: 1.15;
+  letter-spacing: -.5px;
+}
+.sec-sub {
+  font-size: 1.03rem;
+  color: var(--text-lt);
+  margin-top: 10px;
+}
+.sec-head { margin-bottom: 54px; }
+
+/* ============================================================
+   FEATURED LISTINGS
+   ============================================================ */
+.listings { background: var(--off-white); }
+.listings-hd {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 54px;
+}
+.view-all {
+  color: var(--navy);
+  font-weight: 700;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--gray);
+  padding: 9px 18px;
+  border-radius: 50px;
+  transition: var(--t);
+}
+.view-all:hover { border-color: var(--navy); background: var(--navy); color: #fff; }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+/* ---- Property Card ---- */
+.prop-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+  transition: var(--t);
+  cursor: pointer;
+}
+.prop-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--sh-lg);
+}
+.card-img {
+  height: 216px;
+  position: relative;
+  overflow: hidden;
+}
+.card-img-inner {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .4s var(--ease);
+}
+.prop-card:hover .card-img-inner { transform: scale(1.04); }
+.card-house-icon {
+  font-size: 5.5rem;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.35));
+  line-height: 1;
+}
+.card-status {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: var(--navy);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+.card-status.pending { background: var(--amber); }
+.card-status.sold    { background: var(--red); }
+.card-fav {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,.92);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #ccc;
+  transition: var(--t);
+  box-shadow: var(--sh-sm);
+}
+.card-fav:hover { transform: scale(1.15); color: #e0a0a0; }
+.card-fav.faved { color: var(--red); }
+.card-body { padding: 20px; }
+.card-price {
+  font-size: 1.48rem;
+  font-weight: 900;
+  color: var(--navy-dk);
+  margin-bottom: 4px;
+}
+.card-addr {
+  font-size: .87rem;
+  color: var(--text-lt);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.card-specs {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--gray);
+  border-bottom: 1px solid var(--gray);
+  margin-bottom: 16px;
+}
+.cs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .84rem;
+  color: var(--text-lt);
+}
+.cs strong { color: var(--text); font-weight: 700; }
+.card-actions { display: flex; gap: 10px; }
+.btn-view {
+  flex: 1;
+  background: var(--navy);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  font-size: .88rem;
+  font-weight: 700;
+  transition: var(--t);
+  text-align: center;
+}
+.btn-view:hover { background: var(--navy-dk); }
+.btn-save {
+  background: transparent;
+  border: 2px solid var(--gray);
+  color: var(--text-lt);
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  font-size: .88rem;
+  font-weight: 600;
+  transition: var(--t);
+}
+.btn-save:hover { border-color: var(--navy); color: var(--navy); }
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+.why { background: var(--navy-dk); }
+.why .sec-title { color: #fff; }
+.why .sec-sub  { color: rgba(255,255,255,.55); }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  margin-bottom: 72px;
+}
+.stat-card {
+  text-align: center;
+  padding: 38px 20px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--r-md);
+  transition: var(--t);
+}
+.stat-card:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateY(-5px);
+  border-color: rgba(201,168,76,.25);
+}
+.stat-icon { font-size: 2.4rem; margin-bottom: 14px; }
+.stat-num {
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.stat-lbl { font-size: .92rem; color: rgba(255,255,255,.65); font-weight: 500; }
+.why-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.why-feat {
+  padding: 30px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: var(--r-md);
+  transition: var(--t);
+}
+.why-feat:hover { background: rgba(255,255,255,.08); }
+.feat-icon {
+  width: 54px; height: 54px;
+  background: rgba(201,168,76,.14);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  margin-bottom: 18px;
+}
+.why-feat h3 { color: #fff; font-size: 1.05rem; margin-bottom: 10px; font-weight: 700; }
+.why-feat p { color: rgba(255,255,255,.48); font-size: .88rem; line-height: 1.75; }
+
+/* ============================================================
+   AGENTS
+   ============================================================ */
+.agents { background: var(--off-white); }
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.agent-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+  transition: var(--t);
+  text-align: center;
+}
+.agent-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); }
+.agent-photo {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+}
+.agent-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy-dk);
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: .7rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.agent-body { padding: 18px 18px 20px; }
+.agent-name { font-size: 1.1rem; font-weight: 800; color: var(--navy-dk); margin-bottom: 3px; }
+.agent-spec {
+  font-size: .78rem;
+  color: var(--gold);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 14px;
+}
+.agent-row {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--gray);
+  border-bottom: 1px solid var(--gray);
+  margin-bottom: 16px;
+}
+.a-stat strong { display: block; font-size: 1.05rem; color: var(--navy-dk); font-weight: 800; }
+.a-stat span { font-size: .72rem; color: var(--text-lt); }
+.agent-btns { display: flex; gap: 8px; justify-content: center; }
+.a-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 700;
+  transition: var(--t);
+}
+.a-btn.phone { background: var(--gray-lt); color: var(--navy); }
+.a-btn.phone:hover { background: var(--navy); color: #fff; }
+.a-btn.email { background: var(--gold); color: var(--navy-dk); }
+.a-btn.email:hover { background: var(--gold-lt); }
+
+/* ============================================================
+   MORTGAGE CALCULATOR
+   ============================================================ */
+.calculator { background: #fff; }
+.calc-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.calc-group { margin-bottom: 22px; }
+.calc-group label {
+  display: block;
+  font-size: .77rem;
+  font-weight: 700;
+  color: var(--text-lt);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 7px;
+}
+.inp-wrap { position: relative; }
+.inp-pre, .inp-suf {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-lt);
+  font-weight: 700;
+  font-size: .9rem;
+  pointer-events: none;
+}
+.inp-pre { left: 13px; }
+.inp-suf { right: 13px; }
+.inp-wrap input,
+.inp-wrap select {
+  width: 100%;
+  border: 2px solid var(--gray);
+  border-radius: var(--r-sm);
+  padding: 13px 13px 13px 30px;
+  font-size: .97rem;
+  color: var(--text);
+  transition: var(--t);
+  font-family: inherit;
+  appearance: none;
+}
+.inp-wrap input.no-pre { padding-left: 13px; }
+.inp-wrap input:focus,
+.inp-wrap select:focus { outline: none; border-color: var(--navy); }
+.calc-result {
+  background: var(--navy-dk);
+  border-radius: var(--r-md);
+  padding: 38px;
+  color: #fff;
+}
+.cr-label { font-size: .78rem; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 10px; }
+.monthly-pay { font-size: 3.2rem; font-weight: 900; color: var(--gold); line-height: 1; }
+.cr-note { font-size: .82rem; color: rgba(255,255,255,.4); margin-top: 6px; }
+.breakdown {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.bd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.bd-row:last-child { border-bottom: none; }
+.bd-row span { color: rgba(255,255,255,.55); font-size: .87rem; }
+.bd-row strong { color: #fff; font-size: .92rem; }
+.pct-bar {
+  margin-top: 24px;
+  background: rgba(255,255,255,.07);
+  border-radius: 6px;
+  height: 10px;
+  overflow: hidden;
+  display: flex;
+}
+.bar-principal { background: var(--gold); transition: width .6s var(--ease); }
+.bar-interest   { background: rgba(255,255,255,.2); flex: 1; }
+.pct-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: .77rem;
+  color: rgba(255,255,255,.45);
+  margin-bottom: 8px;
+}
+
+/* ============================================================
+   NEIGHBORHOOD MAP
+   ============================================================ */
+.neighborhood { background: var(--off-white); }
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 36px;
+  align-items: start;
+}
+.map-visual {
+  background: #fff;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--sh-sm);
+}
+.map-svg-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.map-svg-wrap svg { width: 100%; height: 100%; display: block; }
+.map-pin {
+  position: absolute;
+  background: var(--navy);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--t);
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(27,45,91,.3);
+  user-select: none;
+}
+.map-pin:hover, .map-pin.active {
+  background: var(--gold);
+  color: var(--navy-dk);
+  transform: scale(1.07);
+  box-shadow: 0 5px 16px rgba(201,168,76,.4);
+}
+.map-info-panel {
+  background: #fff;
+  border-radius: var(--r-md);
+  padding: 26px;
+  box-shadow: var(--sh-sm);
+  min-height: 320px;
+}
+.mip-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  color: var(--text-lt);
+  text-align: center;
+  gap: 12px;
+}
+.mip-placeholder .map-icon { font-size: 3rem; opacity: .4; }
+.mip-placeholder p { font-size: .9rem; }
+.n-name { font-size: 1.3rem; font-weight: 800; color: var(--navy-dk); margin-bottom: 2px; }
+.n-type { font-size: .75rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 16px; }
+.n-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.nstat {
+  background: var(--gray-lt);
+  padding: 11px;
+  border-radius: var(--r-sm);
+  text-align: center;
+}
+.nstat strong { display: block; font-size: 1.05rem; color: var(--navy-dk); font-weight: 800; }
+.nstat span { font-size: .72rem; color: var(--text-lt); }
+.n-desc { font-size: .87rem; color: var(--text-lt); line-height: 1.75; margin-bottom: 14px; }
+.n-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.n-chip {
+  background: var(--navy);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: .73rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials { background: #fff; }
+.test-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.test-card {
+  background: var(--off-white);
+  border: 1px solid var(--gray);
+  border-radius: var(--r-md);
+  padding: 30px;
+  transition: var(--t);
+  position: relative;
+}
+.test-card:hover { box-shadow: var(--sh-md); border-color: transparent; transform: translateY(-3px); }
+.quote-mark {
+  font-size: 3.5rem;
+  color: var(--gold);
+  opacity: .28;
+  line-height: 1;
+  font-family: Georgia, serif;
+  margin-bottom: 12px;
+}
+.stars { color: #f6ad55; font-size: .9rem; margin-bottom: 10px; letter-spacing: 1px; }
+.test-text { font-size: .9rem; color: var(--text); line-height: 1.82; margin-bottom: 22px; }
+.test-author { display: flex; align-items: center; gap: 13px; }
+.author-avi {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+.author-name { font-weight: 800; font-size: .9rem; color: var(--navy-dk); }
+.author-role { font-size: .78rem; color: var(--text-lt); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer { background: var(--navy-dk); color: rgba(255,255,255,.65); }
+.footer-top {
+  padding: 80px 6% 60px;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.5fr;
+  gap: 48px;
+}
+.footer-brand p { font-size: .88rem; line-height: 1.85; margin: 14px 0 22px; }
+.social-row { display: flex; gap: 10px; }
+.soc-btn {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,.07);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--t);
+}
+.soc-btn:hover { background: var(--gold); }
+.footer-col h4 {
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin-bottom: 18px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: .87rem; transition: var(--t); }
+.footer-col ul li a:hover { color: var(--gold); }
+.office { margin-bottom: 22px; }
+.office h5 { color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+.office p { font-size: .83rem; line-height: 1.85; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .82rem;
+}
+.footer-links { display: flex; gap: 22px; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.72);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 20px 60px;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s var(--ease), visibility .3s;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: #fff;
+  border-radius: var(--r-lg);
+  width: 100%;
+  max-width: 880px;
+  overflow: hidden;
+  transform: translateY(36px);
+  transition: transform .35s var(--ease);
+  margin: auto;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-hero {
+  height: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.modal-hero-icon { font-size: 7rem; filter: drop-shadow(0 6px 18px rgba(0,0,0,.4)); }
+.m-close {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 38px; height: 38px;
+  background: rgba(0,0,0,.45);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--t);
+  z-index: 10;
+}
+.m-close:hover { background: rgba(0,0,0,.8); }
+.modal-body { padding: 38px; }
+.m-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.m-price { font-size: 2.1rem; font-weight: 900; color: var(--navy-dk); }
+.m-addr { font-size: .95rem; color: var(--text-lt); margin-top: 3px; }
+.m-badge {
+  background: var(--navy);
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  align-self: flex-start;
+}
+.m-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 18px;
+  background: var(--off-white);
+  border-radius: var(--r-sm);
+  margin-bottom: 24px;
+}
+.m-spec { display: flex; align-items: center; gap: 7px; font-size: .9rem; }
+.m-spec strong { color: var(--text); font-weight: 700; }
+.m-spec span { color: var(--text-lt); }
+.m-desc { color: var(--text-lt); font-size: .93rem; line-height: 1.85; margin-bottom: 24px; }
+.m-feats-title { font-size: 1rem; font-weight: 800; color: var(--navy-dk); margin-bottom: 12px; }
+.feat-chips { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 32px; }
+.feat-chip {
+  background: var(--navy);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.contact-panel {
+  background: var(--off-white);
+  border-radius: var(--r-md);
+  padding: 28px;
+  border: 1px solid var(--gray);
+}
+.contact-panel h4 { font-size: 1.05rem; font-weight: 800; color: var(--navy-dk); margin-bottom: 18px; }
+.contact-panel h4 span { color: var(--gold); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 0; }
+.fgroup { margin-bottom: 14px; }
+.fgroup label {
+  display: block;
+  font-size: .76rem;
+  font-weight: 700;
+  color: var(--text-lt);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 6px;
+}
+.fgroup input,
+.fgroup textarea {
+  width: 100%;
+  border: 2px solid var(--gray);
+  border-radius: var(--r-sm);
+  padding: 11px 13px;
+  font-size: .92rem;
+  color: var(--text);
+  transition: var(--t);
+  font-family: inherit;
+  resize: vertical;
+}
+.fgroup input:focus,
+.fgroup textarea:focus { outline: none; border-color: var(--navy); }
+.btn-contact {
+  width: 100%;
+  background: var(--navy);
+  color: #fff;
+  padding: 13px;
+  border-radius: var(--r-sm);
+  font-size: .97rem;
+  font-weight: 700;
+  transition: var(--t);
+  margin-top: 4px;
+}
+.btn-contact:hover { background: var(--navy-dk); }
+.btn-contact.sent { background: var(--green); }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--navy-dk);
+  color: #fff;
+  padding: 13px 26px;
+  border-radius: 50px;
+  font-size: .92rem;
+  font-weight: 600;
+  box-shadow: var(--sh-lg);
+  z-index: 9999;
+  transition: transform .35s var(--ease);
+  white-space: nowrap;
+  border-left: 4px solid var(--gold);
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { opacity: 0; }
+.fade-up.visible { animation: fadeUp .65s var(--ease) forwards; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1140px) {
+  .cards-grid   { grid-template-columns: repeat(2, 1fr); }
+  .agents-grid  { grid-template-columns: repeat(2, 1fr); }
+  .footer-top   { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+@media (max-width: 900px) {
+  .stats-grid   { grid-template-columns: repeat(2, 1fr); }
+  .why-features { grid-template-columns: repeat(2, 1fr); }
+  .map-layout   { grid-template-columns: 1fr; }
+  .calc-wrap    { grid-template-columns: 1fr; gap: 32px; }
+  .test-grid    { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 680px) {
+  .search-box   { grid-template-columns: 1fr; }
+  .cards-grid   { grid-template-columns: 1fr; }
+  .agents-grid  { grid-template-columns: 1fr; }
+  .test-grid    { grid-template-columns: 1fr; }
+  .stats-grid   { grid-template-columns: 1fr 1fr; }
+  .why-features { grid-template-columns: 1fr; }
+  .footer-top   { grid-template-columns: 1fr; }
+  .hero-stats   { flex-wrap: wrap; gap: 24px; justify-content: center; }
+  .nav-links    { display: none; }
+  .form-row     { grid-template-columns: 1fr; }
+  .modal-body   { padding: 22px; }
+  .listings-hd  { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🏠</div>
+    Prime <span>Properties</span>
+  </div>
+  <nav class="nav-links">
+    <a href="#listings">Listings</a>
+    <a href="#why">Why Us</a>
+    <a href="#agents">Agents</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#neighborhoods">Areas</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Contact Us</a>
+  </nav>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-dots"></div>
+  <div class="hero-badge">✦ Premium Real Estate Since 2012 ✦</div>
+  <h1>Find Your <span>Dream Home</span><br>With Confidence</h1>
+  <p>Discover exceptional properties in the most sought-after neighborhoods. Your perfect home is just a search away.</p>
+
+  <!-- Search Box -->
+  <div class="search-box">
+    <div class="sf">
+      <label>📍 Location</label>
+      <input type="text" id="searchLoc" placeholder="City, ZIP code, or address…">
+    </div>
+    <div class="sf">
+      <label>🏠 Property Type</label>
+      <select id="searchType">
+        <option value="">All Types</option>
+        <option>Single Family</option>
+        <option>Condo</option>
+        <option>Townhouse</option>
+        <option>Estate</option>
+        <option>Multi-Family</option>
+        <option>Land</option>
+        <option>Commercial</option>
+      </select>
+    </div>
+    <div class="sf">
+      <label>💰 Max Price: <span id="priceVal" class="price-val">$2,000,000</span></label>
+      <input type="range" id="priceSlider" min="100000" max="5000000" step="50000" value="2000000">
+    </div>
+    <button class="search-btn" onclick="doSearch()">🔍 Search</button>
+  </div>
+
+  <!-- Hero Stats -->
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>2,400+</strong>Active Listings</div>
+    <div class="hero-stat"><strong>$2.8B</strong>Total Sales Volume</div>
+    <div class="hero-stat"><strong>98%</strong>Client Satisfaction</div>
+    <div class="hero-stat"><strong>48 hrs</strong>Avg. Response Time</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED LISTINGS
+     ============================================================ -->
+<section class="listings" id="listings">
+  <div class="listings-hd">
+    <div>
+      <div class="sec-label">Real Estate</div>
+      <h2 class="sec-title">Featured Listings</h2>
+      <p class="sec-sub">Hand-picked premium properties for discerning buyers</p>
+    </div>
+    <a href="#" class="view-all">View All Listings &rarr;</a>
+  </div>
+  <div class="cards-grid" id="listingsGrid"></div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+     ============================================================ -->
+<section class="why" id="why">
+  <div class="sec-head" style="text-align:center">
+    <div class="sec-label">Why Prime Properties</div>
+    <h2 class="sec-title" style="color:#fff">The Numbers Speak for Themselves</h2>
+    <p class="sec-sub">A decade of excellence in luxury real estate</p>
+  </div>
+
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-num" data-target="500" data-suffix="+">0</div>
+      <div class="stat-lbl">Homes Sold</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-num" data-target="12" data-suffix=" yrs">0</div>
+      <div class="stat-lbl">Years of Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">😊</div>
+      <div class="stat-num" data-target="98" data-suffix="%">0</div>
+      <div class="stat-lbl">Client Satisfaction</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🗺️</div>
+      <div class="stat-num" data-target="25" data-suffix="+">0</div>
+      <div class="stat-lbl">Neighborhoods Covered</div>
+    </div>
+  </div>
+
+  <div class="why-features">
+    <div class="why-feat fade-up">
+      <div class="feat-icon">🔍</div>
+      <h3>Expert Market Analysis</h3>
+      <p>Our team provides deep insights into local market trends, ensuring you buy or sell at the perfect price and perfect time.</p>
+    </div>
+    <div class="why-feat fade-up">
+      <div class="feat-icon">🤝</div>
+      <h3>Dedicated Agent Support</h3>
+      <p>From first viewing to final closing, your dedicated agent is with you every step of the way — no hand-offs, ever.</p>
+    </div>
+    <div class="why-feat fade-up">
+      <div class="feat-icon">⚡</div>
+      <h3>Fast Transactions</h3>
+      <p>Our streamlined process and powerful network close deals faster than the industry average — often in under 30 days.</p>
+    </div>
+    <div class="why-feat fade-up">
+      <div class="feat-icon">🏅</div>
+      <h3>Award-Winning Agency</h3>
+      <p>Recognized as Top Agency 5 years running by the National Association of Realtors and Forbes Best Real Estate 2024.</p>
+    </div>
+    <div class="why-feat fade-up">
+      <div class="feat-icon">💼</div>
+      <h3>Skilled Negotiators</h3>
+      <p>Our agents consistently achieve above-asking for sellers and below-asking for buyers through data-driven negotiation.</p>
+    </div>
+    <div class="why-feat fade-up">
+      <div class="feat-icon">📱</div>
+      <h3>Digital-First Experience</h3>
+      <p>Virtual tours, digital contracts, and real-time notifications keep you fully informed from anywhere in the world.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OUR AGENTS
+     ============================================================ -->
+<section class="agents" id="agents">
+  <div class="sec-head" style="text-align:center">
+    <div class="sec-label">Meet The Team</div>
+    <h2 class="sec-title">Our Expert Agents</h2>
+    <p class="sec-sub">Experienced professionals dedicated to your success</p>
+  </div>
+  <div class="agents-grid" id="agentsGrid"></div>
+</section>
+
+<!-- ============================================================
+     MORTGAGE CALCULATOR
+     ============================================================ -->
+<section class="calculator" id="calculator">
+  <div class="sec-head">
+    <div class="sec-label">Financial Tools</div>
+    <h2 class="sec-title">Mortgage Calculator</h2>
+    <p class="sec-sub">Estimate your monthly payments instantly — live updates as you type</p>
+  </div>
+  <div class="calc-wrap">
+    <!-- Inputs -->
+    <div class="calc-inputs">
+      <div class="calc-group">
+        <label>Home Price / Loan Amount</label>
+        <div class="inp-wrap">
+          <span class="inp-pre">$</span>
+          <input type="number" id="cLoan" value="500000" min="0" oninput="calcMortgage()">
+        </div>
+      </div>
+      <div class="calc-group">
+        <label>Down Payment</label>
+        <div class="inp-wrap">
+          <span class="inp-pre">$</span>
+          <input type="number" id="cDown" value="100000" min="0" oninput="calcMortgage()">
+        </div>
+      </div>
+      <div class="calc-group">
+        <label>Annual Interest Rate</label>
+        <div class="inp-wrap">
+          <input class="no-pre" type="number" id="cRate" value="6.75" min="0" step="0.05" oninput="calcMortgage()">
+          <span class="inp-suf">%</span>
+        </div>
+      </div>
+      <div class="calc-group">
+        <label>Loan Term</label>
+        <div class="inp-wrap">
+          <select class="no-pre" id="cTerm" onchange="calcMortgage()" style="padding-left:13px">
+            <option value="10">10 Years</option>
+            <option value="15">15 Years</option>
+            <option value="20">20 Years</option>
+            <option value="30" selected>30 Years</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-group">
+        <label>Annual Property Tax</label>
+        <div class="inp-wrap">
+          <span class="inp-pre">$</span>
+          <input type="number" id="cTax" value="5400" min="0" oninput="calcMortgage()">
+        </div>
+      </div>
+      <div class="calc-group">
+        <label>Monthly HOA / Insurance</label>
+        <div class="inp-wrap">
+          <span class="inp-pre">$</span>
+          <input type="number" id="cHoa" value="180" min="0" oninput="calcMortgage()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="calc-result">
+      <div class="cr-label">Estimated Monthly Payment</div>
+      <div class="monthly-pay" id="cMonthly">$3,246</div>
+      <div class="cr-note">Principal, interest, tax &amp; HOA</div>
+
+      <div class="breakdown">
+        <div class="bd-row"><span>Principal &amp; Interest</span><strong id="cPI">$2,616</strong></div>
+        <div class="bd-row"><span>Property Tax (monthly)</span><strong id="cTaxMo">$450</strong></div>
+        <div class="bd-row"><span>HOA / Insurance</span><strong id="cHoaMo">$180</strong></div>
+        <div class="bd-row"><span>Total Loan Principal</span><strong id="cPrin">$400,000</strong></div>
+        <div class="bd-row"><span>Total Interest Paid</span><strong id="cInt">$541,654</strong></div>
+        <div class="bd-row" style="padding-top:12px;border-top:1px solid rgba(255,255,255,.12)"><span>Total Cost of Loan</span><strong id="cTotal" style="color:var(--gold)">$941,654</strong></div>
+      </div>
+
+      <div style="margin-top:22px">
+        <div class="pct-labels">
+          <span>Principal <strong id="cPPct" style="color:var(--gold)">42%</strong></span>
+          <span>Interest <strong id="cIPct" style="color:rgba(255,255,255,.6)">58%</strong></span>
+        </div>
+        <div class="pct-bar">
+          <div class="bar-principal" id="barP" style="width:42%"></div>
+          <div class="bar-interest"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEIGHBORHOOD MAP
+     ============================================================ -->
+<section class="neighborhood" id="neighborhoods">
+  <div class="sec-head">
+    <div class="sec-label">Explore Areas</div>
+    <h2 class="sec-title">Neighborhood Guide</h2>
+    <p class="sec-sub">Click any district to discover what makes it special</p>
+  </div>
+  <div class="map-layout">
+    <!-- Visual Map -->
+    <div class="map-visual">
+      <div class="map-svg-wrap" id="mapWrap">
+        <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+          </defs>
+          <!-- Base -->
+          <rect width="800" height="600" fill="#d8e4f2"/>
+          <!-- Districts -->
+          <rect x="2"   y="2"   width="316" height="278" fill="#b3c6e0" rx="6" opacity=".9"/>
+          <rect x="326" y="2"   width="268" height="278" fill="#a3d8c0" rx="6" opacity=".9"/>
+          <rect x="602" y="2"   width="196" height="278" fill="#c3b3e0" rx="6" opacity=".9"/>
+          <rect x="2"   y="288" width="278" height="310" fill="#e8d8a0" rx="6" opacity=".9"/>
+          <rect x="288" y="288" width="248" height="310" fill="#a8d4e8" rx="6" opacity=".9"/>
+          <rect x="544" y="288" width="254" height="310" fill="#e8b8b4" rx="6" opacity=".9"/>
+          <!-- Roads -->
+          <rect x="318" y="0"   width="8"   height="600" fill="white" opacity=".7"/>
+          <rect x="594" y="0"   width="8"   height="600" fill="white" opacity=".7"/>
+          <rect x="0"   y="280" width="800" height="8"   fill="white" opacity=".7"/>
+          <!-- Minor roads -->
+          <rect x="0"   y="140" width="318" height="3" fill="white" opacity=".45"/>
+          <rect x="326" y="140" width="268" height="3" fill="white" opacity=".45"/>
+          <rect x="602" y="140" width="196" height="3" fill="white" opacity=".45"/>
+          <rect x="155" y="0"   width="3"   height="280" fill="white" opacity=".45"/>
+          <rect x="468" y="0"   width="3"   height="280" fill="white" opacity=".45"/>
+          <rect x="0"   y="430" width="286" height="3"   fill="white" opacity=".45"/>
+          <rect x="288" y="430" width="248" height="3"   fill="white" opacity=".45"/>
+          <rect x="544" y="430" width="254" height="3"   fill="white" opacity=".45"/>
+          <rect x="140" y="288" width="3"   height="312" fill="white" opacity=".45"/>
+          <rect x="424" y="288" width="3"   height="312" fill="white" opacity=".45"/>
+          <!-- Buildings -->
+          <g fill="white" opacity=".25">
+            <rect x="18" y="18" width="62" height="36" rx="3"/>
+            <rect x="90" y="18" width="48" height="36" rx="3"/>
+            <rect x="168" y="18" width="72" height="36" rx="3"/>
+            <rect x="18" y="64" width="82" height="48" rx="3"/>
+            <rect x="112" y="64" width="58" height="48" rx="3"/>
+            <rect x="184" y="64" width="120" height="48" rx="3"/>
+            <rect x="18" y="155" width="60" height="48" rx="3"/>
+            <rect x="92" y="155" width="82" height="48" rx="3"/>
+            <rect x="190" y="155" width="112" height="48" rx="3"/>
+            <rect x="18" y="218" width="72" height="52" rx="3"/>
+            <rect x="104" y="218" width="56" height="52" rx="3"/>
+            <rect x="172" y="218" width="128" height="52" rx="3"/>
+            <rect x="342" y="18" width="82" height="48" rx="3"/>
+            <rect x="438" y="18" width="60" height="48" rx="3"/>
+            <rect x="512" y="18" width="70" height="48" rx="3"/>
+            <rect x="342" y="80" width="60" height="46" rx="3"/>
+            <rect x="416" y="80" width="88" height="46" rx="3"/>
+            <rect x="518" y="80" width="66" height="46" rx="3"/>
+            <rect x="342" y="155" width="78" height="48" rx="3"/>
+            <rect x="434" y="155" width="62" height="48" rx="3"/>
+            <rect x="510" y="155" width="74" height="48" rx="3"/>
+            <rect x="342" y="218" width="90" height="52" rx="3"/>
+            <rect x="448" y="218" width="68" height="52" rx="3"/>
+            <rect x="530" y="218" width="54" height="52" rx="3"/>
+            <rect x="614" y="18" width="80" height="50" rx="3"/>
+            <rect x="614" y="82" width="80" height="50" rx="3"/>
+            <rect x="614" y="155" width="80" height="50" rx="3"/>
+            <rect x="614" y="218" width="80" height="50" rx="3"/>
+            <rect x="18" y="305" width="60" height="50" rx="3"/>
+            <rect x="88" y="305" width="76" height="50" rx="3"/>
+            <rect x="18" y="368" width="88" height="50" rx="3"/>
+            <rect x="18" y="448" width="100" height="52" rx="3"/>
+            <rect x="18" y="515" width="60" height="52" rx="3"/>
+            <rect x="90" y="515" width="62" height="52" rx="3"/>
+            <rect x="305" y="305" width="80" height="50" rx="3"/>
+            <rect x="400" y="305" width="68" height="50" rx="3"/>
+            <rect x="305" y="368" width="80" height="50" rx="3"/>
+            <rect x="305" y="448" width="80" height="50" rx="3"/>
+            <rect x="558" y="305" width="80" height="50" rx="3"/>
+            <rect x="652" y="305" width="80" height="50" rx="3"/>
+            <rect x="558" y="368" width="80" height="50" rx="3"/>
+            <rect x="558" y="448" width="80" height="50" rx="3"/>
+            <rect x="558" y="515" width="80" height="52" rx="3"/>
+          </g>
+          <!-- Park -->
+          <ellipse cx="158" cy="450" rx="95" ry="62" fill="#6db56d" opacity=".5"/>
+          <text x="158" y="454" text-anchor="middle" fill="white" font-size="11" font-weight="bold" opacity=".9">CITY PARK</text>
+          <!-- Water feature -->
+          <ellipse cx="415" cy="520" rx="60" ry="30" fill="#6ab0d4" opacity=".55"/>
+          <text x="415" y="524" text-anchor="middle" fill="white" font-size="9" font-weight="bold" opacity=".85">LAKE</text>
+        </svg>
+
+        <!-- Clickable Pins -->
+        <div class="map-pin" style="top:18%;left:10%" data-key="downtown"  onclick="showNeighborhood(this)">Downtown</div>
+        <div class="map-pin" style="top:18%;left:44%" data-key="midtown"   onclick="showNeighborhood(this)">Midtown</div>
+        <div class="map-pin" style="top:18%;left:76%" data-key="westside"  onclick="showNeighborhood(this)">Westside</div>
+        <div class="map-pin" style="top:66%;left:8%"  data-key="southpark" onclick="showNeighborhood(this)">South Park</div>
+        <div class="map-pin" style="top:66%;left:40%" data-key="riverside" onclick="showNeighborhood(this)">Riverside</div>
+        <div class="map-pin" style="top:66%;left:72%" data-key="eastgate"  onclick="showNeighborhood(this)">East Gate</div>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="map-info-panel" id="nPanel">
+      <div class="mip-placeholder" id="nPlaceholder">
+        <div class="map-icon">🗺️</div>
+        <p>Click any neighborhood pin to explore local stats, amenities, and available listings.</p>
+      </div>
+      <div id="nDetail" style="display:none">
+        <div class="n-name"  id="nName"></div>
+        <div class="n-type"  id="nType"></div>
+        <div class="n-stats" id="nStats">
+          <div class="nstat"><strong id="nListings"></strong><span>Active Listings</span></div>
+          <div class="nstat"><strong id="nPrice"></strong><span>Avg. Price</span></div>
+          <div class="nstat"><strong id="nSchool"></strong><span>School Rating</span></div>
+          <div class="nstat"><strong id="nWalk"></strong><span>Walk Score</span></div>
+        </div>
+        <p class="n-desc" id="nDesc"></p>
+        <div class="n-chips" id="nChips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials" id="testimonials">
+  <div class="sec-head" style="text-align:center">
+    <div class="sec-label">Client Stories</div>
+    <h2 class="sec-title">What Our Clients Say</h2>
+    <p class="sec-sub">Real experiences from real homeowners across the country</p>
+  </div>
+  <div class="test-grid" id="testGrid"></div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="contact">
+  <div class="footer-top">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0">
+        <div class="logo-icon">🏠</div>
+        Prime <span>Properties</span>
+      </div>
+      <p>Your trusted partner in luxury real estate since 2012. We connect exceptional people with exceptional homes across the nation's most coveted markets.</p>
+      <div class="social-row">
+        <div class="soc-btn" title="Facebook">📘</div>
+        <div class="soc-btn" title="Instagram">📸</div>
+        <div class="soc-btn" title="Twitter/X">🐦</div>
+        <div class="soc-btn" title="LinkedIn">💼</div>
+        <div class="soc-btn" title="YouTube">▶️</div>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#listings">Featured Listings</a></li>
+        <li><a href="#agents">Our Agents</a></li>
+        <li><a href="#calculator">Mortgage Calculator</a></li>
+        <li><a href="#neighborhoods">Neighborhoods</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+        <li><a href="#">Sell Your Home</a></li>
+        <li><a href="#">Open Houses</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Residential Sales</a></li>
+        <li><a href="#">Luxury Estates</a></li>
+        <li><a href="#">Commercial Leasing</a></li>
+        <li><a href="#">Property Management</a></li>
+        <li><a href="#">Investment Advisory</a></li>
+        <li><a href="#">Relocation Services</a></li>
+        <li><a href="#">Home Staging</a></li>
+      </ul>
+    </div>
+
+    <!-- Offices -->
+    <div class="footer-col">
+      <h4>Our Offices</h4>
+      <div class="office">
+        <h5>🏢 Headquarters — New York</h5>
+        <p>1200 Commerce Plaza, Suite 800<br>New York, NY 10001<br>📞 (212) 555-0100<br>✉️ ny@primeproperties.com</p>
+      </div>
+      <div class="office">
+        <h5>🏢 West Coast — Los Angeles</h5>
+        <p>8500 Sunset Blvd, 3rd Floor<br>Los Angeles, CA 90069<br>📞 (310) 555-0200</p>
+      </div>
+      <div class="office">
+        <h5>🏢 Southeast — Miami</h5>
+        <p>500 Brickell Ave, Suite 1200<br>Miami, FL 33131<br>📞 (305) 555-0300</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; 2025 Prime Properties LLC. All rights reserved. Equal Housing Opportunity.</span>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">DMCA</a>
+      <a href="#">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     PROPERTY DETAIL MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="propertyModal">
+    <div class="modal-hero" id="mHero">
+      <button class="m-close" onclick="closeModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-header">
+        <div>
+          <div class="m-price" id="mPrice"></div>
+          <div class="m-addr"  id="mAddr"></div>
+        </div>
+        <span class="m-badge" id="mBadge"></span>
+      </div>
+      <div class="m-specs"  id="mSpecs"></div>
+      <p   class="m-desc"   id="mDesc"></p>
+      <div class="m-feats-title">Property Features</div>
+      <div class="feat-chips" id="mFeats"></div>
+
+      <!-- Contact Form -->
+      <div class="contact-panel">
+        <h4>Contact Agent: <span id="mAgent"></span></h4>
+        <div class="form-row">
+          <div class="fgroup">
+            <label>Your Name</label>
+            <input type="text" id="fName" placeholder="Jane Smith">
+          </div>
+          <div class="fgroup">
+            <label>Phone Number</label>
+            <input type="tel" id="fPhone" placeholder="(555) 000-0000">
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>Email Address</label>
+          <input type="email" id="fEmail" placeholder="jane@example.com">
+        </div>
+        <div class="fgroup">
+          <label>Message</label>
+          <textarea id="fMsg" rows="3" placeholder="I'm interested in this property and would like to schedule a viewing…"></textarea>
+        </div>
+        <button class="btn-contact" id="fSubmit" onclick="submitForm(this)">Send Message to Agent</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+'use strict';
+
+/* ── DATA ─────────────────────────────────────────────────── */
+const PROPERTIES = [
+  {
+    id: 1,
+    price: '$1,250,000', addr: '1247 Maple Ridge Drive', city: 'Beverly Hills, CA 90210',
+    beds: 4, baths: 3, sqft: '2,800', type: 'Single Family', status: 'For Sale',
+    gradient: 'linear-gradient(140deg,#1b2d5b 0%,#243d6a 55%,#2a5298 100%)',
+    icon: '🏡',
+    desc: 'A stunning single-family residence in the heart of Beverly Hills featuring an open-concept floor plan with soaring ceilings, chef\'s kitchen with marble countertops, and a resort-style backyard complete with a heated pool. Meticulously maintained and move-in ready.',
+    features: ['Heated Pool', '3-Car Garage', 'Smart Home', 'Chef\'s Kitchen', 'Wine Cellar', 'Guest Suite'],
+    agent: 'Sarah Mitchell'
+  },
+  {
+    id: 2,
+    price: '$875,000', addr: '342 Ocean View Terrace', city: 'Santa Monica, CA 90402',
+    beds: 3, baths: 2, sqft: '1,950', type: 'Condo', status: 'For Sale',
+    gradient: 'linear-gradient(140deg,#0f3460 0%,#1a4a7a 55%,#0f3460 100%)',
+    icon: '🌊',
+    desc: 'Breathtaking ocean views from every room in this luxury penthouse condo. Floor-to-ceiling windows, a private rooftop terrace, designer finishes throughout, and two secured parking spaces. Steps from the beach, world-class dining, and the Third Street Promenade.',
+    features: ['Ocean Views', 'Rooftop Terrace', 'Private Gym', 'Concierge', 'Pet Friendly', 'EV Charging'],
+    agent: 'Marcus Chen'
+  },
+  {
+    id: 3,
+    price: '$2,100,000', addr: '88 Hillcrest Manor Lane', city: 'Bel Air, CA 90077',
+    beds: 6, baths: 5, sqft: '5,200', type: 'Estate', status: 'For Sale',
+    gradient: 'linear-gradient(140deg,#2c3e50 0%,#4a1a8a 100%)',
+    icon: '🏰',
+    desc: 'Grand gated estate on a private acre featuring a grand foyer, formal dining room, library, and home theater. The expansive outdoor space includes a resort-style pool, spa, outdoor kitchen, and manicured gardens. A true trophy property for the most discerning buyer.',
+    features: ['Tennis Court', 'Home Theater', 'Wine Cellar', 'Staff Quarters', 'Spa & Pool', 'Full Security'],
+    agent: 'Jennifer Reeves'
+  },
+  {
+    id: 4,
+    price: '$649,000', addr: '1503 Riverside Commons', city: 'Pasadena, CA 91103',
+    beds: 3, baths: 2, sqft: '1,620', type: 'Townhouse', status: 'Pending',
+    gradient: 'linear-gradient(140deg,#1a4a3a 0%,#2d7a5f 100%)',
+    icon: '🏘️',
+    desc: 'Charming craftsman townhouse in the sought-after Riverside Commons community. Updated kitchen with quartz countertops, hardwood floors throughout, private patio, and attached 2-car garage. Walking distance to Old Town Pasadena\'s vibrant shops and restaurants.',
+    features: ['Private Patio', '2-Car Garage', 'Updated Kitchen', 'HOA Pool', 'Dog Park', 'Storage Unit'],
+    agent: 'David Park'
+  },
+  {
+    id: 5,
+    price: '$3,450,000', addr: '22 Pacific Crest Summit', city: 'Malibu, CA 90265',
+    beds: 5, baths: 4, sqft: '4,100', type: 'Single Family', status: 'For Sale',
+    gradient: 'linear-gradient(140deg,#1e3a5f 0%,#0a5c7a 100%)',
+    icon: '🌅',
+    desc: 'Iconic Malibu residence perched on the bluffs with panoramic Pacific Ocean views. An architectural masterpiece featuring walls of glass, infinity pool, and private beach access via a funicular. A rare opportunity in one of the world\'s most coveted coastal locations.',
+    features: ['Infinity Pool', 'Ocean Views', 'Beach Access', 'Funicular', 'Smart Home', 'Chef\'s Kitchen'],
+    agent: 'Sarah Mitchell'
+  },
+  {
+    id: 6,
+    price: '$425,000', addr: '715 Urban Loft District', city: 'Downtown LA, CA 90012',
+    beds: 1, baths: 1, sqft: '980', type: 'Condo', status: 'For Sale',
+    gradient: 'linear-gradient(140deg,#2d1b69 0%,#4a1942 100%)',
+    icon: '🏙️',
+    desc: 'Sophisticated urban loft in the historic Arts District with soaring 14-foot ceilings, exposed brick walls, and polished concrete floors. The industrial-chic aesthetic is elevated by high-end appliances and a private balcony with stunning city skyline views.',
+    features: ['City Skyline View', 'Gym Access', 'Rooftop Deck', 'Dog Friendly', 'Bike Storage', 'Doorman'],
+    agent: 'Marcus Chen'
+  }
+];
+
+const AGENTS = [
+  {
+    name: 'Sarah Mitchell', spec: 'Luxury Estates', icon: '👩', tag: 'Beverly Hills & Malibu',
+    sold: 142, listings: 18, years: 9,
+    phone: '(310) 555-0101', email: 'sarah@primeproperties.com',
+    gradient: 'linear-gradient(140deg,#1b2d5b,#2a5298)'
+  },
+  {
+    name: 'Marcus Chen', spec: 'Urban Condos', icon: '👨‍💼', tag: 'Downtown & Santa Monica',
+    sold: 98, listings: 12, years: 6,
+    phone: '(310) 555-0102', email: 'marcus@primeproperties.com',
+    gradient: 'linear-gradient(140deg,#0f3460,#16213e)'
+  },
+  {
+    name: 'Jennifer Reeves', spec: 'Investment Properties', icon: '👩‍💼', tag: 'Portfolio & ROI Specialist',
+    sold: 215, listings: 24, years: 14,
+    phone: '(310) 555-0103', email: 'jennifer@primeproperties.com',
+    gradient: 'linear-gradient(140deg,#2c3e50,#4a1a8a)'
+  },
+  {
+    name: 'David Park', spec: 'First-Time Buyers', icon: '🧑‍💼', tag: 'Pasadena & San Gabriel',
+    sold: 76, listings: 9, years: 4,
+    phone: '(310) 555-0104', email: 'david@primeproperties.com',
+    gradient: 'linear-gradient(140deg,#1a4a3a,#2d7a5f)'
+  }
+];
+
+const TESTIMONIALS = [
+  { text: 'Sarah found us our dream home in Malibu within 3 weeks. Her knowledge of the luxury market and negotiating skills saved us over $150,000 on the final price. Truly exceptional service from start to finish.', name: 'Robert & Lisa Hammond', role: 'Purchased in Malibu', stars: 5, icon: '👨‍👩‍👧', color: '#1b2d5b' },
+  { text: 'Marcus made selling our condo completely painless. His marketing strategy brought in 12 offers in the first weekend and we closed above asking by 8%. Communicative, professional, genuinely invested in our success.', name: 'Amanda Torres', role: 'Sold in Santa Monica', stars: 5, icon: '👩', color: '#0f3460' },
+  { text: 'As a first-time buyer I was intimidated by the LA market. David walked me through every step with patience and real expertise. He found a beautiful townhouse that checked every box and stayed within my budget.', name: 'James O\'Brien', role: 'Purchased in Pasadena', stars: 5, icon: '🧑', color: '#1a4a3a' },
+  { text: 'Jennifer\'s portfolio analysis helped me identify three investment properties that have appreciated 22% in just 18 months. Her market insights are unmatched. Prime Properties has earned a client for life.', name: 'Michael Zhang', role: 'Real Estate Investor', stars: 5, icon: '👨', color: '#2c3e50' },
+  { text: 'We relocated from Chicago with two kids and a tight timeline. Prime Properties handled everything — school districts, neighborhood research, virtual tours. We felt supported every single day of the process.', name: 'The Patel Family', role: 'Relocated to Beverly Hills', stars: 5, icon: '👨‍👩‍👦', color: '#1e3a5f' },
+  { text: 'The team negotiated an incredible deal on our estate purchase. Their connections to off-market listings gave us access to properties we never would have found on our own. A true white-glove experience.', name: 'Victoria Ashworth', role: 'Purchased in Bel Air', stars: 5, icon: '👩‍💼', color: '#4a1a8a' }
+];
+
+const NEIGHBORHOODS = {
+  downtown:  { name: 'Downtown',   type: 'Urban Core',              listings: 48, price: '$720K',  school: '7/10', walk: '95', desc: 'The vibrant heart of the city, Downtown offers a dynamic mix of luxury lofts, converted warehouses, and modern high-rises. World-class dining, entertainment, and cultural institutions are steps from your front door.', tags: ['Arts District', 'Walkable', 'Transit Hub', 'Nightlife', 'Museums', 'Restaurants'] },
+  midtown:   { name: 'Midtown',    type: 'Professional District',   listings: 35, price: '$890K',  school: '8/10', walk: '88', desc: 'Midtown blends business sophistication with residential comfort. Home to top-tier office towers, boutique hotels, and a thriving dining scene — ideal for professionals who want to live close to work in style.', tags: ['Business Hub', 'Fine Dining', 'Parks', 'Fitness', 'Retail', 'Safe'] },
+  westside:  { name: 'Westside',   type: 'Affluent Enclave',        listings: 22, price: '$1.4M',  school: '9/10', walk: '72', desc: 'The Westside is synonymous with exclusivity. Tree-lined streets, grand estates, and proximity to top private schools make this the premier choice for families seeking the very best of everything.', tags: ['Top Schools', 'Gated Estates', 'Quiet', 'Country Clubs', 'Golf', 'Family-Friendly'] },
+  southpark: { name: 'South Park', type: 'Cultural Neighborhood',   listings: 41, price: '$580K',  school: '7/10', walk: '82', desc: 'South Park is a culturally rich neighborhood undergoing exciting revitalization. Excellent cafés, independent boutiques, and a strong community spirit make it a hotspot for young professionals and creatives alike.', tags: ['Cafés', 'Art Galleries', 'Green Spaces', 'Farmers Market', 'Up-and-Coming', 'Community'] },
+  riverside: { name: 'Riverside',  type: 'Scenic Waterfront Area',  listings: 29, price: '$950K',  school: '8/10', walk: '68', desc: 'Nestled along the waterfront, Riverside offers stunning views, riverside trails, and a peaceful atmosphere. Charming Victorian homes and modern condos coexist in this highly desirable, tranquil community.', tags: ['Waterfront', 'Trails', 'Historic Homes', 'Boating', 'Parks', 'Peaceful'] },
+  eastgate:  { name: 'East Gate',  type: 'Emerging Growth District', listings: 53, price: '$495K',  school: '6/10', walk: '76', desc: 'East Gate is the city\'s most exciting emerging neighborhood. Rapid development, new restaurants, and youthful energy are driving values up fast — an excellent opportunity for savvy buyers and early-stage investors.', tags: ['Growth Area', 'Investment', 'New Builds', 'Trendy', 'Affordable', 'Transit-Friendly'] }
+};
+
+/* ── RENDER: LISTINGS ─────────────────────────────────────── */
+function renderListings() {
+  document.getElementById('listingsGrid').innerHTML = PROPERTIES.map(p => `
+    <div class="prop-card" onclick="openModal(${p.id})">
+      <div class="card-img">
+        <div class="card-img-inner" style="background:${p.gradient}">
+          <div class="card-house-icon">${p.icon}</div>
+        </div>
+        <span class="card-status ${p.status === 'Pending' ? 'pending' : ''}">${p.status}</span>
+        <button class="card-fav" onclick="toggleFav(event,this)" aria-label="Save to favourites">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-price">${p.price}</div>
+        <div class="card-addr">${p.addr}<br><small>${p.city}</small></div>
+        <div class="card-specs">
+          <div class="cs">🛏 <strong>${p.beds}</strong>&nbsp;Beds</div>
+          <div class="cs">🚿 <strong>${p.baths}</strong>&nbsp;Baths</div>
+          <div class="cs">📐 <strong>${p.sqft}</strong>&nbsp;sqft</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-view" onclick="openModal(${p.id})">View Property</button>
+          <button class="btn-save" onclick="handleSave(event)">📋 Save</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── RENDER: AGENTS ───────────────────────────────────────── */
+function renderAgents() {
+  document.getElementById('agentsGrid').innerHTML = AGENTS.map(a => `
+    <div class="agent-card">
+      <div class="agent-photo" style="background:${a.gradient}">
+        <span>${a.icon}</span>
+        <span class="agent-tag">${a.tag}</span>
+      </div>
+      <div class="agent-body">
+        <div class="agent-name">${a.name}</div>
+        <div class="agent-spec">${a.spec}</div>
+        <div class="agent-row">
+          <div class="a-stat"><strong>${a.sold}</strong><span>Sold</span></div>
+          <div class="a-stat"><strong>${a.listings}</strong><span>Listings</span></div>
+          <div class="a-stat"><strong>${a.years}yr</strong><span>Experience</span></div>
+        </div>
+        <div class="agent-btns">
+          <a href="tel:${a.phone}" class="a-btn phone">📞 Call</a>
+          <a href="mailto:${a.email}" class="a-btn email">✉️ Email</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── RENDER: TESTIMONIALS ─────────────────────────────────── */
+function renderTestimonials() {
+  document.getElementById('testGrid').innerHTML = TESTIMONIALS.map(t => `
+    <div class="test-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">${'★'.repeat(t.stars)}</div>
+      <p class="test-text">${t.text}</p>
+      <div class="test-author">
+        <div class="author-avi" style="background:${t.color}20">${t.icon}</div>
+        <div>
+          <div class="author-name">${t.name}</div>
+          <div class="author-role">${t.role}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ── MODAL ────────────────────────────────────────────────── */
+function openModal(id) {
+  const p = PROPERTIES.find(x => x.id === id);
+  if (!p) return;
+
+  const hero = document.getElementById('mHero');
+  hero.style.background = p.gradient;
+  hero.innerHTML = `
+    <button class="m-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-hero-icon">${p.icon}</div>
+  `;
+
+  document.getElementById('mPrice').textContent = p.price;
+  document.getElementById('mAddr').textContent  = `${p.addr}, ${p.city}`;
+  document.getElementById('mBadge').textContent = p.status;
+  document.getElementById('mDesc').textContent  = p.desc;
+  document.getElementById('mAgent').textContent = p.agent;
+
+  document.getElementById('mSpecs').innerHTML = [
+    { icon: '🛏', val: `${p.beds} Bedrooms` },
+    { icon: '🚿', val: `${p.baths} Bathrooms` },
+    { icon: '📐', val: `${p.sqft} sqft` },
+    { icon: '🏠', val: p.type },
+    { icon: '📍', val: p.city.split(',').slice(1).join(',').trim() || p.city }
+  ].map(s => `<div class="m-spec"><span>${s.icon}</span><strong>${s.val}</strong></div>`).join('');
+
+  document.getElementById('mFeats').innerHTML = p.features.map(f => `<span class="feat-chip">${f}</span>`).join('');
+
+  const submitBtn = document.getElementById('fSubmit');
+  submitBtn.textContent = 'Send Message to Agent';
+  submitBtn.style.background = '';
+  submitBtn.classList.remove('sent');
+  ['fName','fPhone','fEmail','fMsg'].forEach(id => { document.getElementById(id).value = ''; });
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+/* ── FAVOURITES ───────────────────────────────────────────── */
+function toggleFav(e, btn) {
+  e.stopPropagation();
+  const faved = btn.classList.toggle('faved');
+  btn.textContent = faved ? '♥' : '♡';
+  showToast(faved ? '❤️ Added to saved properties' : '💔 Removed from saved properties');
+}
+
+function handleSave(e) {
+  e.stopPropagation();
+  showToast('📋 Listing saved to your collection');
+}
+
+/* ── SEARCH ───────────────────────────────────────────────── */
+function doSearch() {
+  document.getElementById('listings').scrollIntoView({ behavior: 'smooth' });
+  showToast('🔍 Showing matching listings');
+}
+
+/* ── PRICE SLIDER ─────────────────────────────────────────── */
+(function () {
+  const slider = document.getElementById('priceSlider');
+  const label  = document.getElementById('priceVal');
+  const update = () => {
+    const v   = parseInt(slider.value);
+    const pct = (v - 100000) / (5000000 - 100000) * 100;
+    label.textContent = '$' + v.toLocaleString();
+    slider.style.background =
+      `linear-gradient(to right, var(--navy) 0%, var(--navy) ${pct}%, var(--gray) ${pct}%, var(--gray) 100%)`;
+  };
+  slider.addEventListener('input', update);
+  update();
+})();
+
+/* ── STAT COUNTERS ────────────────────────────────────────── */
+let countersRun = false;
+function runCounters() {
+  if (countersRun) return;
+  countersRun = true;
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    let cur = 0;
+    const steps = 60;
+    const inc = target / steps;
+    const timer = setInterval(() => {
+      cur = Math.min(cur + inc, target);
+      el.textContent = Math.floor(cur) + suffix;
+      if (cur >= target) clearInterval(timer);
+    }, 1800 / steps);
+  });
+}
+
+new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) runCounters();
+}, { threshold: 0.25 }).observe(document.getElementById('statsGrid'));
+
+/* ── FADE-UP OBSERVER ─────────────────────────────────────── */
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+
+/* ── MORTGAGE CALCULATOR ──────────────────────────────────── */
+function calcMortgage() {
+  const loan = parseFloat(document.getElementById('cLoan').value) || 0;
+  const down = parseFloat(document.getElementById('cDown').value) || 0;
+  const rate = parseFloat(document.getElementById('cRate').value) || 0;
+  const term = parseInt(document.getElementById('cTerm').value)   || 30;
+  const tax  = parseFloat(document.getElementById('cTax').value)  || 0;
+  const hoa  = parseFloat(document.getElementById('cHoa').value)  || 0;
+
+  const principal = Math.max(loan - down, 0);
+  const r = rate / 100 / 12;
+  const n = term * 12;
+
+  let pi = 0;
+  if (r > 0 && n > 0) {
+    pi = principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  } else if (n > 0) {
+    pi = principal / n;
+  }
+
+  const taxMo    = tax / 12;
+  const total    = pi + taxMo + hoa;
+  const totalInt = Math.max((pi * n) - principal, 0);
+  const totalCst = principal + totalInt;
+  const pPct     = totalCst > 0 ? Math.round(principal / totalCst * 100) : 50;
+  const iPct     = 100 - pPct;
+
+  const fmt = v => '$' + Math.round(v).toLocaleString();
+
+  document.getElementById('cMonthly').textContent = fmt(total);
+  document.getElementById('cPI').textContent      = fmt(pi);
+  document.getElementById('cTaxMo').textContent   = fmt(taxMo);
+  document.getElementById('cHoaMo').textContent   = fmt(hoa);
+  document.getElementById('cPrin').textContent    = fmt(principal);
+  document.getElementById('cInt').textContent     = fmt(totalInt);
+  document.getElementById('cTotal').textContent   = fmt(totalCst);
+  document.getElementById('cPPct').textContent    = pPct + '%';
+  document.getElementById('cIPct').textContent    = iPct + '%';
+  document.getElementById('barP').style.width     = pPct + '%';
+}
+
+/* ── NEIGHBORHOOD MAP ─────────────────────────────────────── */
+function showNeighborhood(pin) {
+  const key = pin.dataset.key;
+  const n   = NEIGHBORHOODS[key];
+  if (!n) return;
+
+  document.querySelectorAll('.map-pin').forEach(p => p.classList.remove('active'));
+  pin.classList.add('active');
+
+  document.getElementById('nPlaceholder').style.display = 'none';
+  document.getElementById('nDetail').style.display      = 'block';
+
+  document.getElementById('nName').textContent     = n.name;
+  document.getElementById('nType').textContent     = n.type;
+  document.getElementById('nListings').textContent = n.listings;
+  document.getElementById('nPrice').textContent    = n.price;
+  document.getElementById('nSchool').textContent   = n.school;
+  document.getElementById('nWalk').textContent     = n.walk;
+  document.getElementById('nDesc').textContent     = n.desc;
+  document.getElementById('nChips').innerHTML      = n.tags.map(t => `<span class="n-chip">${t}</span>`).join('');
+}
+
+/* ── CONTACT FORM ─────────────────────────────────────────── */
+function submitForm(btn) {
+  const name  = document.getElementById('fName').value.trim();
+  const email = document.getElementById('fEmail').value.trim();
+  if (!name || !email) {
+    showToast('⚠️ Please fill in your name and email');
+    return;
+  }
+  btn.textContent = '✓ Message Sent! We\'ll be in touch shortly.';
+  btn.classList.add('sent');
+  showToast('✅ Your message has been sent to the agent');
+  setTimeout(() => {
+    btn.textContent = 'Send Message to Agent';
+    btn.classList.remove('sent');
+  }, 4000);
+}
+
+/* ── TOAST ────────────────────────────────────────────────── */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ── NAVBAR SCROLL ────────────────────────────────────────── */
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 70);
+}, { passive: true });
+
+/* ── KEYBOARD ─────────────────────────────────────────────── */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ── INIT ─────────────────────────────────────────────────── */
+renderListings();
+renderAgents();
+renderTestimonials();
+calcMortgage();
+</script>
+</body>
+</html>
